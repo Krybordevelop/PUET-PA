@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Книга контактів</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+</head>
+<body>
+    <main class="container">
+        <h2>Книга контактів</h2>
+
+        <form method="post" action="{{ url_for('update', contact_id=edit_contact['id']) if edit_contact else url_for('add') }}">
+            <div class="grid">
+                <input type="text" name="name" placeholder="Ім'я" value="{{ edit_contact['name'] if edit_contact else '' }}" required>
+                <input type="text" name="phone" placeholder="Телефон" value="{{ edit_contact['phone'] if edit_contact else '' }}" required>
+                <input type="email" name="email" placeholder="Email" value="{{ edit_contact['email'] if edit_contact else '' }}">
+                <button type="submit">{{ 'Оновити' if edit_contact else 'Додати' }}</button>
+            </div>
+            {% if edit_contact %}
+                <a href="{{ url_for('index') }}">Скасувати редагування</a>
+            {% endif %}
+        </form>
+
+        <p>
+            Сортування за ім'ям:
+            <a href="{{ url_for('index', sort='asc') }}">А–Я</a> |
+            <a href="{{ url_for('index', sort='desc') }}">Я–А</a>
+        </p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Ім'я</th>
+                    <th>Телефон</th>
+                    <th>Email</th>
+                    <th>Дії</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in contacts %}
+                <tr>
+                    <td>{{ c['name'] }}</td>
+                    <td>{{ c['phone'] }}</td>
+                    <td>{{ c['email'] }}</td>
+                    <td>
+                        <a href="{{ url_for('index', edit=c['id'], sort=sort) }}">Змінити</a>
+                        <form method="post" action="{{ url_for('delete', contact_id=c['id']) }}" style="display:inline;">
+                            <button type="submit" class="secondary outline" style="padding: 4px 10px; width: auto;">Видалити</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4">Контактів поки немає</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </main>
+</body>
+</html>
