@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Анастасія Коваль",
+    "phone": "+1-202-555-0101",
+    "email": "anastasiia.koval@example.com"
+  },
+  {
+    "name": "Богдан Шевченко",
+    "phone": "+1-202-555-0102",
+    "email": "bohdan.shevchenko@example.com"
+  },
+  {
+    "name": "Вікторія Мельник",
+    "phone": "+1-202-555-0103",
+    "email": "viktoriia.melnyk@example.com"
+  },
+  {
+    "name": "Дмитро Бондар",
+    "phone": "+1-202-555-0104",
+    "email": "dmytro.bondar@example.com"
+  },
+  {
+    "name": "Єва Ткаченко",
+    "phone": "+1-202-555-0105",
+    "email": "yeva.tkachenko@example.com"
+  },
+  {
+    "name": "Жанна Кравець",
+    "phone": "+1-202-555-0106",
+    "email": "zhanna.kravets@example.com"
+  },
+  {
+    "name": "Захар Поліщук",
+    "phone": "+1-202-555-0107",
+    "email": "zakhar.polishchuk@example.com"
+  },
+  {
+    "name": "Ірина Савчук",
+    "phone": "+1-202-555-0108",
+    "email": "iryna.savchuk@example.com"
+  }
+]
